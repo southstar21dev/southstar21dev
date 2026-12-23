@@ -1,1 +1,1 @@
-![GitHub Stats Card](https://ghstats.dev/api/card?username=southstar21dev)
+[![southstar21dev's GitHub Stats](https://www.githubstats.tech/api/card?username=southstar21dev&theme=coffee-mocha&size=default&show_name=1&show_grade=0&show_stars=0&show_commits=1&show_prs=1&show_issues=1&show_contributed=1&show_year=1&show_top_repo=0&show_profile=0&show_top_percent=0&contrib_stars=1)](https://www.githubstats.tech)
