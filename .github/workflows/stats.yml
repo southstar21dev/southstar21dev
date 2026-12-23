@@ -1,0 +1,40 @@
+name: Stats
+
+# Redraws the cards in the README once a day from GitHub's public numbers.
+on:
+  schedule:
+    - cron: '17 3 * * *'
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/stats/**'
+      - '.github/workflows/stats.yml'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: stats
+
+jobs:
+  draw:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Draw the cards
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: node .github/stats/build.mjs
+
+      - name: Commit them if anything changed
+        run: |
+          git add cards
+          git diff --cached --quiet && exit 0
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'chore: Update the stats cards'
+          git pull --rebase
+          git push
